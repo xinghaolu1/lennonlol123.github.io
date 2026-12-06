@@ -70,23 +70,11 @@
   .pub[data-u="2"] { border-left-color: var(--u5); }
   .pub[data-u="3"] { border-left-color: var(--u5); }
 
-  .pub { display: grid; grid-template-columns: 220px 1fr; gap: 22px; align-items: start; }
-  .fig { display: block; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; background: #fff; }
-  .fig img { display: block; width: 100%; height: auto; }
-  .fig:hover { border-color: var(--slate); }
-  @media (max-width: 600px) { .pub { grid-template-columns: 1fr; gap: 12px; } }
   .pub .title { font-family: var(--display); font-weight: 600; font-size: 1.12rem; line-height: 1.3; display: block; margin-bottom: 4px; }
   .pub .authors { color: var(--slate); font-size: 1rem; display: block; }
   .pub .me { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
   .pub .venue { font-style: italic; font-size: 1rem; display: block; }
 
-  .proj { margin: 0 0 30px; }
-  .proj-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
-  .proj-head h3 { font-family: var(--display); font-weight: 600; font-size: 1.12rem; line-height: 1.3; margin: 0; }
-  .date { font-family: var(--display); font-size: .9rem; color: var(--slate); white-space: nowrap; }
-  .where { color: var(--slate); font-style: italic; margin: 2px 0 8px; font-size: 1rem; }
-  .proj p { margin: 0 0 6px; }
-  .k { font-family: var(--display); font-weight: 600; font-size: .92rem; color: var(--navy); margin-right: 6px; }
 
 
   .bridge { margin-top: 26px; }
@@ -152,51 +140,26 @@
   <section aria-labelledby="pubs">
     <h2 id="pubs">Publications</h2>
     <div class="pub" data-u="1">
-      <a class="fig" href="assets/transverse.webp"><img src="assets/transverse.webp" alt="Overview of TransVerse: universes, encounters, the learning loop, and the leaderboard" loading="lazy"></a>
       <div class="pub-text">
       <span class="title">TransVerse: A Benchmark for Continual Learning and Intelligence Transfer Across the Multiverse</span>
       <span class="authors"><span class="me">Xinghao Lu</span>, Ruixuan Yang, Huan Wang</span>
-      <span class="venue">CVPR 2027, under review</span>
+      <span class="venue">Under review</span>
       </div>
     </div>
     <div class="pub" data-u="2">
-      <a class="fig" href="assets/vlazip.webp"><img src="assets/vlazip.webp" alt="VLAZip method: encoder- and decoder-guided token selection with merging" loading="lazy"></a>
       <div class="pub-text">
       <span class="title">VLAZip: Complementary Encoder-Decoder Vision Token Compression for Efficient Vision-Language-Action Models</span>
       <span class="authors">Zihao Ding, Yunshan Zhong, Wenlun Zhang, Marino Watanabe, <span class="me">Xinghao Lu</span>, Kentaro Yoshioka</span>
-      <span class="venue">ICRA 2027, under review</span>
+      <span class="venue">Under review</span>
       </div>
     </div>
     <div class="pub" data-u="3">
-      <a class="fig" href="assets/dela.webp"><img src="assets/dela.webp" alt="DeLA architecture with decoupled local aggregation" loading="lazy"></a>
       <div class="pub-text">
       <span class="title">DeLA: An Extremely Faster Network with Decoupled Local Aggregation for Large Scale Point Cloud Learning</span>
       <span class="authors">Weikang Yang, <span class="me">Xinghao Lu</span>, Binjie Chen, Chenlu Lin, Xueye Bao, Weiquan Liu, Yu Zang, Junyu Xu, Cheng Wang</span>
       <span class="venue">International Journal of Applied Earth Observation and Geoinformation, vol. 135, 2024.
         <a href="https://doi.org/10.1016/j.jag.2024.104255">Paper</a>, <a href="https://github.com/Matrix-ASC/DeLA_v2">Code</a></span>
       </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="research">
-    <h2 id="research">Research</h2>
-    <div class="proj">
-      <div class="proj-head"><h3>TransVerse</h3><span class="date">May–Nov 2026</span></div>
-      <p class="where"><a href="https://westlake-encode-lab.github.io/index.html">Encode Lab</a>, Westlake University, with <a href="https://huanwang.tech">Prof. Huan Wang</a></p>
-      <p><span class="k">Method</span>An interactive benchmark whose environments share latent causal mechanisms but differ in action vocabulary, state representation and instance parameters, so skill acquisition and cross-environment transfer can be measured separately.</p>
-      <p><span class="k">Results</span>Across eight frontier LLM agents and 20 human participants, humans outperform every model (TranScore 77.1 against at most 68.1). The gap arises mainly in initial skill acquisition, and models seldom change strategy after repeated failure.</p>
-    </div>
-    <div class="proj">
-      <div class="proj-head"><h3>VLAZip</h3><span class="date">Jan–May 2026</span></div>
-      <p class="where"><a href="https://keio-csg.github.io/ja/">CSG</a>, Keio University, with <a href="https://www.elec.keio.ac.jp/people/yoshioka_k/">Prof. Kentaro Yoshioka</a></p>
-      <p><span class="k">Method</span>Training-free pruning that keeps the visual tokens relevant to action, using scene structure and action history.</p>
-      <p><span class="k">Results</span>On LIBERO, keeping only 32 visual tokens gives 89.65% average success, 15.35 points above prior pruning methods, with 53.57% lower inference latency.</p>
-    </div>
-    <div class="proj">
-      <div class="proj-head"><h3>DeLA</h3><span class="date">Feb–Sep 2024</span></div>
-      <p class="where"><a href="https://asc.xmu.edu.cn">ASC Lab</a>, Xiamen University, with <a href="https://asc.xmu.edu.cn/t/zangyu">Prof. Yu Zang</a> and <a href="https://asc.xmu.edu.cn/t/wangcheng">Prof. Cheng Wang</a></p>
-      <p><span class="k">Method</span>A lightweight point-cloud network that decouples spatial-relation encoding from neighborhood aggregation.</p>
-      <p><span class="k">Results</span>State of the art on ScanNetV2 with 20% of the parameters of comparable models.</p>
     </div>
   </section>
 
