@@ -16,7 +16,7 @@
     --navy: #1F3A5F;
     --slate: #5A6676;
     --rule: #E3E8EE;
-    --u1: #4E8A5E; --u2: #D9485F; --u3: #3B4C8C; --u4: #C9A227; --u5: #2F9C95;
+    --eval: #4A5588; --eff: #4F837D; --cv: #9C7F4A;
     --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
     --text: "Newsreader", "Iowan Old Style", Georgia, serif;
   }
@@ -69,9 +69,9 @@
   .interests { font-family: var(--display); font-size: 1rem; color: var(--navy); margin-top: 18px; }
 
   .pub { margin: 0 0 26px; padding-left: 18px; border-left: 3px solid var(--rule); }
-  .pub[data-u="1"] { border-left-color: var(--u3); }
-  .pub[data-u="2"] { border-left-color: var(--u5); }
-  .pub[data-u="3"] { border-left-color: var(--u5); }
+  .pub[data-u="1"] { border-left-color: var(--eval); }
+  .pub[data-u="2"] { border-left-color: var(--eff); }
+  .pub[data-u="3"] { border-left-color: var(--cv); }
 
   .pub .title { font-family: var(--display); font-weight: 600; font-size: 1.12rem; line-height: 1.3; display: block; margin-bottom: 4px; }
   .pub .authors { color: var(--slate); font-size: 1rem; display: block; }
@@ -85,12 +85,12 @@
   .dir { padding-top: 12px; border-top: 3px solid var(--rule); }
   .dir h3 { font-family: var(--display); font-weight: 600; font-size: 1.08rem; margin: 0 0 6px; }
   .dir p { margin: 0; font-size: 1rem; line-height: 1.55; }
-  .dir-eval { border-top-color: var(--u3); }
-  .dir-eval h3 { color: var(--u3); }
-  .dir-eff { border-top-color: var(--u5); }
-  .dir-eff h3 { color: #23756F; }
-  .dir-cv { border-top-color: var(--u2); }
-  .dir-cv h3 { color: #B83A50; }
+  .dir-eval { border-top-color: var(--eval); }
+  .dir-eval h3 { color: #3F4A7C; }
+  .dir-eff { border-top-color: var(--eff); }
+  .dir-eff h3 { color: #3C6A65; }
+  .dir-cv { border-top-color: var(--cv); }
+  .dir-cv h3 { color: #7A6233; }
   .aside { color: var(--slate); font-size: 1rem; }
   @media (max-width: 600px) { .dirs { grid-template-columns: 1fr; gap: 22px; } }
 
