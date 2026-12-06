@@ -81,7 +81,7 @@
 
 
   .bridge { margin-top: 26px; }
-  .dirs { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 22px 0 18px; }
+  .dirs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 22px 0 18px; }
   .dir { padding-top: 12px; border-top: 3px solid var(--rule); }
   .dir h3 { font-family: var(--display); font-weight: 600; font-size: 1.08rem; margin: 0 0 6px; }
   .dir p { margin: 0; font-size: 1rem; line-height: 1.55; }
@@ -89,6 +89,8 @@
   .dir-eval h3 { color: var(--u3); }
   .dir-eff { border-top-color: var(--u5); }
   .dir-eff h3 { color: #23756F; }
+  .dir-cv { border-top-color: var(--u1); }
+  .dir-cv h3 { color: #3E6F4B; }
   .aside { color: var(--slate); font-size: 1rem; }
   @media (max-width: 600px) { .dirs { grid-template-columns: 1fr; gap: 22px; } }
 
@@ -145,8 +147,11 @@
         <h3>Efficient AI</h3>
         <p>Making models cheaper and faster to run while keeping what they can do, from token compression in vision-language-action models to lightweight point-cloud networks.</p>
       </div>
+      <div class="dir dir-cv">
+        <h3>Computer vision</h3>
+        <p>Perception with LiDAR, from large-scale point-cloud learning to recognizing and reconstructing objects that are out of direct view with full-waveform LiDAR.</p>
+      </div>
     </div>
-    <p class="aside">Alongside these, I work on LiDAR-based computer vision.</p>
   </section>
 
   <section aria-labelledby="pubs">
