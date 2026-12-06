@@ -37,6 +37,9 @@
           line-height: .92; letter-spacing: -0.03em; margin: 0; color: var(--ink); }
   .links { margin: 18px 0 0; display: flex; gap: 22px; flex-wrap: wrap;
            font-family: var(--display); font-weight: 600; font-size: 1rem; }
+  .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+  .portrait { width: 150px; height: auto; border-radius: 6px; flex: none; }
+  @media (max-width: 600px) { .portrait { width: 96px; border-radius: 4px; } }
 
 
   /* Entrance: letters of the name rise in, a rule draws, then the page settles in */
@@ -45,14 +48,14 @@
   header::after { content: ""; display: block; height: 1px; background: var(--ink); margin-top: 28px;
                   transform: scaleX(0); transform-origin: left; }
   .ready header::after { animation: draw .9s cubic-bezier(.6,0,.2,1) .55s forwards; }
-  .links, main, footer { opacity: 0; }
-  .ready .links { animation: fade .6s ease .75s forwards; }
+  .links, .portrait, main, footer { opacity: 0; }
+  .ready .links, .ready .portrait { animation: fade .6s ease .75s forwards; }
   .ready main, .ready footer { animation: fade .8s ease 1.05s forwards; }
   @keyframes rise { to { opacity: 1; transform: none; } }
   @keyframes draw { to { transform: scaleX(1); } }
   @keyframes fade { to { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) {
-    .name .ch, .links, main, footer { opacity: 1 !important; transform: none !important; animation: none !important; }
+    .name .ch, .links, .portrait, main, footer { opacity: 1 !important; transform: none !important; animation: none !important; }
     header::after { transform: none !important; animation: none !important; }
   }
 
@@ -111,11 +114,16 @@
 
 <div class="wrap">
   <header>
+    <div class="head">
+      <div>
     <h1 class="name">Xinghao<br>Lu</h1>
     <nav class="links" aria-label="Contact">
       <a href="mailto:xinghao.lu@keio.jp">Email</a>
       <a href="cv.pdf">CV</a>
     </nav>
+      </div>
+      <img class="portrait" src="assets/portrait.webp" alt="Portrait of Xinghao Lu" width="400" height="500">
+    </div>
   </header>
 </div>
 
