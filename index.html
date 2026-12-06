@@ -4,132 +4,198 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Xinghao Lu</title>
-<meta name="description" content="Xinghao Lu — M.S. student at Keio University. Continual learning, AI evaluation, efficient AI, computer vision.">
+<meta name="description" content="Xinghao Lu, M.S. student at Keio University. Research on how agents learn from their own experience and carry it into new worlds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
-  :root { --accent: #1F3A5F; --muted: #5b6472; --rule: #d6dde6; }
+  :root {
+    --mist: #FFFFFF;
+    --paper: #FFFFFF;
+    --ink: #14202E;
+    --navy: #1F3A5F;
+    --slate: #5A6676;
+    --rule: #E3E8EE;
+    --u1: #4E8A5E; --u2: #D9485F; --u3: #3B4C8C; --u4: #C9A227; --u5: #2F9C95;
+    --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+    --text: "Newsreader", "Iowan Old Style", Georgia, serif;
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; color: #1b1b1b; background: #fff;
-         font-family: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-         font-size: 17px; line-height: 1.6; }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 56px 24px 72px; }
-  header h1 { font-variant: small-caps; letter-spacing: 1px; font-weight: normal;
-              color: var(--accent); font-size: 2.4rem; margin: 0 0 4px; }
-  header .role { color: var(--muted); font-style: italic; margin: 0 0 14px; }
-  .links a { margin-right: 18px; white-space: nowrap; }
-  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
-  a:hover { border-bottom-color: var(--accent); }
-  h2 { font-variant: small-caps; letter-spacing: .6px; font-weight: normal; color: var(--accent);
-       font-size: 1.35rem; margin: 40px 0 12px; padding-bottom: 4px; border-bottom: 1px solid var(--accent); }
-  p { margin: 0 0 12px; }
-  .interests { color: var(--accent); font-style: italic; }
-  .pub { margin: 0 0 16px; }
-  .pub .title { font-weight: bold; }
-  .pub .venue { color: var(--accent); font-style: italic; }
-  .me { font-weight: bold; text-decoration: underline; text-underline-offset: 3px; }
-  .item { margin: 0 0 20px; }
-  .row { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap; }
-  .row .name { font-weight: bold; }
-  .row .date { color: var(--muted); white-space: nowrap; }
-  .sub { color: var(--muted); font-style: italic; }
-  ul { margin: 6px 0 0; padding-left: 20px; }
-  li { margin: 3px 0; }
-  li::marker { color: var(--accent); }
-  .lead { color: var(--accent); font-style: italic; }
-  .plain { list-style: none; padding-left: 0; }
-  .compact li { margin: 2px 0; }
-  .tldr { color: var(--muted); font-size: .93em; margin-top: 2px; }
-  footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule);
-           color: var(--muted); font-size: .85rem; }
-  @media (max-width: 600px) { body { font-size: 16px; } .wrap { padding-top: 36px; } header h1 { font-size: 2rem; } }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font-family: var(--text); font-size: 19px; line-height: 1.6; }
+  a { color: var(--navy); text-decoration: underline; text-decoration-thickness: 1px;
+      text-underline-offset: 3px; text-decoration-color: rgba(31,58,95,.35); }
+  a:hover { text-decoration-color: var(--navy); }
+  a:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header { padding: 64px 0 20px; }
+  .name { font-family: var(--display); font-weight: 800; font-size: clamp(3rem, 9vw, 5.6rem);
+          line-height: .92; letter-spacing: -0.03em; margin: 0; color: var(--ink); }
+  .role { font-family: var(--display); font-weight: 400; font-size: 1.1rem; color: var(--slate);
+          margin: 18px 0 0; line-height: 1.45; }
+  .links { margin: 18px 0 0; display: flex; gap: 22px; flex-wrap: wrap;
+           font-family: var(--display); font-weight: 600; font-size: 1rem; }
+
+
+  /* Entrance: letters of the name rise in, a rule draws, then the page settles in */
+  .name .ch { display: inline-block; opacity: 0; transform: translateY(.35em); }
+  .ready .name .ch { animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 45ms); }
+  header::after { content: ""; display: block; height: 1px; background: var(--ink); margin-top: 28px;
+                  transform: scaleX(0); transform-origin: left; }
+  .ready header::after { animation: draw .9s cubic-bezier(.6,0,.2,1) .55s forwards; }
+  .role, .links, main, footer { opacity: 0; }
+  .ready .role, .ready .links { animation: fade .6s ease .75s forwards; }
+  .ready main, .ready footer { animation: fade .8s ease 1.05s forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @keyframes draw { to { transform: scaleX(1); } }
+  @keyframes fade { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .name .ch, .role, .links, main, footer { opacity: 1 !important; transform: none !important; animation: none !important; }
+    header::after { transform: none !important; animation: none !important; }
+  }
+
+  /* Sections */
+  main { padding-bottom: 72px; }
+  section { margin-top: 56px; }
+  h2 { font-family: var(--display); font-weight: 800; font-size: 1.7rem; letter-spacing: -0.015em;
+       margin: 0 0 18px; color: var(--ink); }
+  p { margin: 0 0 14px; }
+  .lead { font-size: 1.22rem; line-height: 1.55; }
+  .interests { font-family: var(--display); font-size: 1rem; color: var(--navy); margin-top: 18px; }
+
+  .pub { margin: 0 0 26px; padding-left: 18px; border-left: 3px solid var(--rule); }
+  .pub[data-u="1"] { border-left-color: var(--u3); }
+  .pub[data-u="2"] { border-left-color: var(--u5); }
+  .pub[data-u="3"] { border-left-color: var(--u1); }
+  .pub .title { font-family: var(--display); font-weight: 600; font-size: 1.12rem; line-height: 1.3; display: block; margin-bottom: 4px; }
+  .pub .authors { color: var(--slate); font-size: 1rem; display: block; }
+  .pub .me { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+  .pub .venue { font-style: italic; font-size: 1rem; display: block; }
+
+  .proj { margin: 0 0 30px; }
+  .proj-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  .proj-head h3 { font-family: var(--display); font-weight: 600; font-size: 1.12rem; line-height: 1.3; margin: 0; }
+  .date { font-family: var(--display); font-size: .9rem; color: var(--slate); white-space: nowrap; }
+  .where { color: var(--slate); font-style: italic; margin: 2px 0 8px; font-size: 1rem; }
+  .proj p { margin: 0 0 6px; }
+  .k { font-family: var(--display); font-weight: 600; font-size: .92rem; color: var(--navy); margin-right: 6px; }
+
+  .plain { list-style: none; padding: 0; margin: 0; }
+  .plain li { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+              padding: 10px 0; border-top: 1px solid var(--rule); }
+  .plain li:last-child { border-bottom: 1px solid var(--rule); }
+  .plain .what b { font-weight: 500; }
+  .plain .what span { color: var(--slate); }
+
+  footer { margin-top: 64px; padding: 18px 0 40px; border-top: 1px solid var(--rule);
+           font-family: var(--display); font-size: .85rem; color: var(--slate); }
+
+  @media (max-width: 600px) {
+    body { font-size: 17.5px; }
+    header { padding-top: 44px; }
+    section { margin-top: 44px; }
+  }
 </style>
 </head>
 <body>
+
 <div class="wrap">
-
-<header>
-  <h1>Xinghao Lu</h1>
-  <p class="role">M.S. Student, Keio University &middot; Visiting Student, Westlake University</p>
-  <p class="links">
-    <a href="mailto:xinghao.lu@keio.jp">Email</a>
-    <a href="cv.pdf">CV</a>
-    <a href="https://github.com/xinghaolu1">GitHub</a>
-  </p>
-</header>
-
-<h2>About</h2>
-<p>I am a first-year M.S. student at <a href="https://www.keio.ac.jp/en/">Keio University</a>, advised by Prof. Kentaro Yoshioka, and a visiting student at Encode Lab, Westlake University, working with Prof. Huan Wang. I received my B.S. in Automotive Engineering from University College Dublin.</p>
-<p>My research asks how AI systems acquire skills from their own experience and carry them into new environments, and how to measure that ability. I also work on making perception and vision-language-action models more efficient.</p>
-<p class="interests">Continual Learning &middot; AI Evaluation &middot; Efficient AI &middot; Computer Vision</p>
-
-<h2>Publications</h2>
-<div class="pub">
-  <span class="title">TransVerse: A Benchmark for Continual Learning and Intelligence Transfer Across the Multiverse</span><br>
-  <span class="me">Xinghao Lu</span>, Ruixuan Yang, Huan Wang<br>
-  <span class="venue">CVPR 2027</span>, under review
-</div>
-<div class="pub">
-  <span class="title">VLAZip: Complementary Encoder-Decoder Vision Token Compression for Efficient Vision-Language-Action Models</span><br>
-  Zihao Ding, Yunshan Zhong, Wenlun Zhang, Marino Watanabe, <span class="me">Xinghao Lu</span>, Kentaro Yoshioka<br>
-  <span class="venue">ICRA 2027</span>, under review
-</div>
-<div class="pub">
-  <span class="title">DeLA: An Extremely Faster Network with Decoupled Local Aggregation for Large Scale Point Cloud Learning</span><br>
-  Weikang Yang, <span class="me">Xinghao Lu</span>, Binjie Chen, Chenlu Lin, Xueye Bao, Weiquan Liu, Yu Zang, Junyu Xu, Cheng Wang<br>
-  <span class="venue">International Journal of Applied Earth Observation and Geoinformation (JAG)</span>, vol. 135, 2024 &middot;
-  <a href="https://doi.org/10.1016/j.jag.2024.104255">Paper</a> &middot; <a href="https://github.com/Matrix-ASC/DeLA_v2">Code</a>
+  <header>
+    <h1 class="name">Xinghao<br>Lu</h1>
+    <p class="role">M.S. student at Keio University and visiting student at Encode Lab, Westlake University</p>
+    <nav class="links" aria-label="Contact">
+      <a href="mailto:xinghao.lu@keio.jp">Email</a>
+      <a href="cv.pdf">CV</a>
+    </nav>
+  </header>
 </div>
 
-<h2>Research</h2>
-<div class="item">
-  <div class="row"><span class="name">TransVerse: A Benchmark for Continual Learning and Intelligence Transfer</span><span class="date">05/2026 &ndash; 11/2026</span></div>
-  <div class="sub">Encode Lab, Westlake University &middot; Advisor: Prof. Huan Wang</div>
-  <ul>
-    <li><span class="lead">Method.</span> An interactive benchmark whose environments share latent causal mechanisms but differ in action vocabulary, state representation and instance parameters, enabling controlled study of skill acquisition and cross-environment transfer.</li>
-    <li><span class="lead">Results.</span> Across eight frontier LLM agents and 20 human participants, humans outperform all models (TranScore 77.1 vs. at most 68.1); the gap arises chiefly in initial skill acquisition, and models seldom revise their strategy after repeated failure.</li>
-  </ul>
-</div>
-<div class="item">
-  <div class="row"><span class="name">VLAZip: Vision Token Compression for Efficient VLA Models</span><span class="date">01/2026 &ndash; 05/2026</span></div>
-  <div class="sub">CSG, Keio University &middot; Advisor: Prof. Kentaro Yoshioka</div>
-  <ul>
-    <li><span class="lead">Method.</span> A training-free token-pruning framework that selects action-relevant visual tokens from scene structure and action history.</li>
-    <li><span class="lead">Results.</span> On LIBERO, retaining only 32 visual tokens yields 89.65% average success, 15.35 points above prior pruning methods, with 53.57% lower inference latency.</li>
-  </ul>
-</div>
-<div class="item">
-  <div class="row"><span class="name">DeLA: Decoupled Local Aggregation for Large-Scale Point Cloud Learning</span><span class="date">02/2024 &ndash; 09/2024</span></div>
-  <div class="sub">ASC Lab, Xiamen University &middot; Advisor: Prof. Yu Zang</div>
-  <ul>
-    <li><span class="lead">Method.</span> A lightweight point-cloud architecture that decouples spatial-relation encoding from neighborhood aggregation.</li>
-    <li><span class="lead">Results.</span> State-of-the-art performance on ScanNetV2 with 20% of the parameters of comparable models.</li>
-  </ul>
-</div>
+<main class="wrap">
 
-<h2>Ongoing</h2>
-<ul class="plain">
-  <li><div class="row"><span>Awaken: An Open-World Benchmark for Self-Directed Identity and Task Discovery</span><span class="sub">Westlake University</span></div></li>
-  <li><div class="row"><span>Non-Line-of-Sight Recognition and Reconstruction with Full-Waveform LiDAR</span><span class="sub">Keio University</span></div></li>
-</ul>
+  <section aria-labelledby="about">
+    <h2 id="about">About</h2>
+    <p class="lead">I study how AI agents acquire skills from their own experience, carry them into unfamiliar worlds, and how to measure that ability.</p>
+    <p>I am a first-year M.S. student at <a href="https://www.keio.ac.jp/en/">Keio University</a>, advised by Prof. Kentaro Yoshioka, and a visiting student at Encode Lab, Westlake University, working with Prof. Huan Wang. I also work on making perception and vision-language-action models more efficient. I received my B.S. in Automotive Engineering from University College Dublin.</p>
+    <p class="interests">Continual learning, AI evaluation, efficient AI, computer vision</p>
+  </section>
 
-<h2>Education &amp; Positions</h2>
-<div class="item">
-  <div class="row"><span class="name">Keio University, Tokyo</span><span class="date">04/2026 &ndash; Present</span></div>
-  <div class="sub">M.S. in Engineering and Design</div>
-</div>
-<div class="item">
-  <div class="row"><span class="name">Encode Lab, Westlake University, Hangzhou</span><span class="date">04/2026 &ndash; Present</span></div>
-  <div class="sub">Visiting Student</div>
-</div>
-<div class="item">
-  <div class="row"><span class="name">University College Dublin, Dublin</span><span class="date">09/2021 &ndash; 07/2025</span></div>
-  <div class="sub">B.S. in Automotive Engineering</div>
-</div>
-<div class="item">
-  <div class="row"><span class="name">ASC Lab, Xiamen University, Xiamen</span><span class="date">02/2024 &ndash; 09/2024</span></div>
-  <div class="sub">Visiting Student</div>
-</div>
+  <section aria-labelledby="pubs">
+    <h2 id="pubs">Publications</h2>
+    <div class="pub" data-u="1">
+      <span class="title">TransVerse: A Benchmark for Continual Learning and Intelligence Transfer Across the Multiverse</span>
+      <span class="authors"><span class="me">Xinghao Lu</span>, Ruixuan Yang, Huan Wang</span>
+      <span class="venue">CVPR 2027, under review</span>
+    </div>
+    <div class="pub" data-u="2">
+      <span class="title">VLAZip: Complementary Encoder-Decoder Vision Token Compression for Efficient Vision-Language-Action Models</span>
+      <span class="authors">Zihao Ding, Yunshan Zhong, Wenlun Zhang, Marino Watanabe, <span class="me">Xinghao Lu</span>, Kentaro Yoshioka</span>
+      <span class="venue">ICRA 2027, under review</span>
+    </div>
+    <div class="pub" data-u="3">
+      <span class="title">DeLA: An Extremely Faster Network with Decoupled Local Aggregation for Large Scale Point Cloud Learning</span>
+      <span class="authors">Weikang Yang, <span class="me">Xinghao Lu</span>, Binjie Chen, Chenlu Lin, Xueye Bao, Weiquan Liu, Yu Zang, Junyu Xu, Cheng Wang</span>
+      <span class="venue">International Journal of Applied Earth Observation and Geoinformation, vol. 135, 2024.
+        <a href="https://doi.org/10.1016/j.jag.2024.104255">Paper</a>, <a href="https://github.com/Matrix-ASC/DeLA_v2">Code</a></span>
+    </div>
+  </section>
 
-<footer>Last updated December 2026</footer>
-</div>
+  <section aria-labelledby="research">
+    <h2 id="research">Research</h2>
+    <div class="proj">
+      <div class="proj-head"><h3>TransVerse</h3><span class="date">May–Nov 2026</span></div>
+      <p class="where">Encode Lab, Westlake University, with Prof. Huan Wang</p>
+      <p><span class="k">Method</span>An interactive benchmark whose environments share latent causal mechanisms but differ in action vocabulary, state representation and instance parameters, so skill acquisition and cross-environment transfer can be measured separately.</p>
+      <p><span class="k">Results</span>Across eight frontier LLM agents and 20 human participants, humans outperform every model (TranScore 77.1 against at most 68.1). The gap arises mainly in initial skill acquisition, and models seldom change strategy after repeated failure.</p>
+    </div>
+    <div class="proj">
+      <div class="proj-head"><h3>VLAZip</h3><span class="date">Jan–May 2026</span></div>
+      <p class="where">CSG, Keio University, with Prof. Kentaro Yoshioka</p>
+      <p><span class="k">Method</span>Training-free pruning that keeps the visual tokens relevant to action, using scene structure and action history.</p>
+      <p><span class="k">Results</span>On LIBERO, keeping only 32 visual tokens gives 89.65% average success, 15.35 points above prior pruning methods, with 53.57% lower inference latency.</p>
+    </div>
+    <div class="proj">
+      <div class="proj-head"><h3>DeLA</h3><span class="date">Feb–Sep 2024</span></div>
+      <p class="where">ASC Lab, Xiamen University, with Prof. Yu Zang</p>
+      <p><span class="k">Method</span>A lightweight point-cloud network that decouples spatial-relation encoding from neighborhood aggregation.</p>
+      <p><span class="k">Results</span>State of the art on ScanNetV2 with 20% of the parameters of comparable models.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="now">
+    <h2 id="now">Working on now</h2>
+    <ul class="plain">
+      <li><span class="what"><b>Awaken</b><span>, an open-world benchmark where an agent must discover who it is and what to do, with no instructions</span></span><span class="date">Westlake</span></li>
+      <li><span class="what"><b>Non-line-of-sight recognition and reconstruction</b> <span>with full-waveform LiDAR</span></span><span class="date">Keio</span></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="edu">
+    <h2 id="edu">Education and positions</h2>
+    <ul class="plain">
+      <li><span class="what"><b>Keio University</b>, <span>M.S. in Engineering and Design</span></span><span class="date">2026–present</span></li>
+      <li><span class="what"><b>Westlake University</b>, <span>visiting student, Encode Lab</span></span><span class="date">2026–present</span></li>
+      <li><span class="what"><b>Xiamen University</b>, <span>visiting student, ASC Lab</span></span><span class="date">2024</span></li>
+      <li><span class="what"><b>University College Dublin</b>, <span>B.S. in Automotive Engineering</span></span><span class="date">2021–2025</span></li>
+    </ul>
+  </section>
+
+</main>
+
+<div class="wrap"><footer>Updated December 2026</footer></div>
+
+<script>
+(() => {
+  const name = document.querySelector('.name');
+  const words = name.innerHTML.split('<br>');
+  let i = 0;
+  name.innerHTML = words.map(w => [...w].map(ch => `<span class="ch" style="--i:${i++}">${ch}</span>`).join('')).join('<br>');
+  name.setAttribute('aria-label', 'Xinghao Lu');
+  requestAnimationFrame(() => document.body.classList.add('ready'));
+})();
+</script>
 </body>
 </html>
