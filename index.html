@@ -98,6 +98,9 @@
   .plain li:last-child { border-bottom: 1px solid var(--rule); }
   .plain .what b { font-weight: 500; }
   .plain .what span { color: var(--slate); }
+  .thought { margin: 0 0 26px; }
+  .thought h3 { font-family: var(--display); font-weight: 600; font-size: 1.12rem; line-height: 1.3; margin: 0 0 6px; }
+  .thought p { margin: 0; }
   .plain .desc { flex-basis: 100%; margin: 4px 0 2px; font-size: 1rem; line-height: 1.55; }
 
   footer { margin-top: 64px; padding: 18px 0 40px; border-top: 1px solid var(--rule);
@@ -182,6 +185,17 @@
     </ul>
   </section>
 
+  <section aria-labelledby="thoughts">
+    <h2 id="thoughts">Thoughts</h2>
+    <div class="thought">
+      <h3>From cars to vision to language</h3>
+      <p>I started in autonomous driving, where perception is the first problem you meet: a car has to see the road before it can do anything else. But seeing is not enough. The hardest cases on the road are the rare ones no one wrote a rule for, and handling them takes understanding and reasoning. That is what drew me to language models. Looking back, I have been asking one question across these fields: how can a system act well in a situation it has never seen?</p>
+    </div>
+    <div class="thought">
+      <h3>Why evaluate intelligence</h3>
+      <p>We usually treat AI as a tool built to solve engineering problems, and it has earned that view: it already makes coding and much of engineering far easier. But suppose intelligence does emerge in these systems one day, for whatever reason and toward whatever end. How would we see it coming? I think of intelligence as a kind of cognition beyond our own, and the idea keeps moving: what counts as intelligent has changed as our own abilities have grown. Measuring how well a model finishes our tasks will not catch it. We need evaluations that look for intelligence itself.</p>
+    </div>
+  </section>
 
 </main>
 
