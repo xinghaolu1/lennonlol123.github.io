@@ -68,7 +68,7 @@
   .pub { margin: 0 0 26px; padding-left: 18px; border-left: 3px solid var(--rule); }
   .pub[data-u="1"] { border-left-color: var(--u3); }
   .pub[data-u="2"] { border-left-color: var(--u5); }
-  .pub[data-u="3"] { border-left-color: var(--u1); }
+  .pub[data-u="3"] { border-left-color: var(--u5); }
   .pub .title { font-family: var(--display); font-weight: 600; font-size: 1.12rem; line-height: 1.3; display: block; margin-bottom: 4px; }
   .pub .authors { color: var(--slate); font-size: 1rem; display: block; }
   .pub .me { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
@@ -81,6 +81,19 @@
   .where { color: var(--slate); font-style: italic; margin: 2px 0 8px; font-size: 1rem; }
   .proj p { margin: 0 0 6px; }
   .k { font-family: var(--display); font-weight: 600; font-size: .92rem; color: var(--navy); margin-right: 6px; }
+
+
+  .bridge { margin-top: 26px; }
+  .dirs { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 22px 0 18px; }
+  .dir { padding-top: 12px; border-top: 3px solid var(--rule); }
+  .dir h3 { font-family: var(--display); font-weight: 600; font-size: 1.08rem; margin: 0 0 6px; }
+  .dir p { margin: 0; font-size: 1rem; line-height: 1.55; }
+  .dir-eval { border-top-color: var(--u3); }
+  .dir-eval h3 { color: var(--u3); }
+  .dir-eff { border-top-color: var(--u5); }
+  .dir-eff h3 { color: #23756F; }
+  .aside { color: var(--slate); font-size: 1rem; }
+  @media (max-width: 600px) { .dirs { grid-template-columns: 1fr; gap: 22px; } }
 
   .plain { list-style: none; padding: 0; margin: 0; }
   .plain li { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
@@ -116,7 +129,18 @@
   <section aria-labelledby="about">
     <h2 id="about">About</h2>
     <p>I am a first-year M.S. student at <a href="https://keio-csg.github.io/ja/">CSG</a>, <a href="https://www.keio.ac.jp/en/">Keio University</a>, advised by <a href="https://www.elec.keio.ac.jp/people/yoshioka_k/">Prof. Kentaro Yoshioka</a>, and a visiting student at <a href="https://westlake-encode-lab.github.io/index.html">Encode Lab</a>, <a href="https://en.westlake.edu.cn">Westlake University</a>, working with <a href="https://huanwang.tech">Prof. Huan Wang</a>. I received my B.S. from <a href="https://www.ucd.ie">University College Dublin</a> in 2025.</p>
-    <p>My research spans AI evaluation and efficient AI. On the evaluation side, I ask what it means for an AI system to learn: how agents acquire skills from their own experience, carry them into unfamiliar worlds, and how that ability can be measured. On the efficiency side, I work on making vision-language-action and perception models lighter and faster. I also work on LiDAR-based computer vision.</p>
+    <p class="bridge">My research connects how intelligent systems are understood with how they are built.</p>
+    <div class="dirs">
+      <div class="dir dir-eval">
+        <h3>AI evaluation</h3>
+        <p>What can a model actually do, and how do we know? I design evaluations that look past final scores to how models learn, reason and adapt in settings they have not seen.</p>
+      </div>
+      <div class="dir dir-eff">
+        <h3>Efficient AI</h3>
+        <p>Making models cheaper and faster to run while keeping what they can do, from token compression in vision-language-action models to lightweight point-cloud networks.</p>
+      </div>
+    </div>
+    <p class="aside">Alongside these, I work on LiDAR-based computer vision.</p>
   </section>
 
   <section aria-labelledby="pubs">
