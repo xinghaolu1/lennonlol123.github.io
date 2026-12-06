@@ -35,8 +35,6 @@
   header { padding: 64px 0 20px; }
   .name { font-family: var(--display); font-weight: 800; font-size: clamp(3rem, 9vw, 5.6rem);
           line-height: .92; letter-spacing: -0.03em; margin: 0; color: var(--ink); }
-  .role { font-family: var(--display); font-weight: 400; font-size: 1.1rem; color: var(--slate);
-          margin: 18px 0 0; line-height: 1.45; }
   .links { margin: 18px 0 0; display: flex; gap: 22px; flex-wrap: wrap;
            font-family: var(--display); font-weight: 600; font-size: 1rem; }
 
@@ -47,14 +45,14 @@
   header::after { content: ""; display: block; height: 1px; background: var(--ink); margin-top: 28px;
                   transform: scaleX(0); transform-origin: left; }
   .ready header::after { animation: draw .9s cubic-bezier(.6,0,.2,1) .55s forwards; }
-  .role, .links, main, footer { opacity: 0; }
-  .ready .role, .ready .links { animation: fade .6s ease .75s forwards; }
+  .links, main, footer { opacity: 0; }
+  .ready .links { animation: fade .6s ease .75s forwards; }
   .ready main, .ready footer { animation: fade .8s ease 1.05s forwards; }
   @keyframes rise { to { opacity: 1; transform: none; } }
   @keyframes draw { to { transform: scaleX(1); } }
   @keyframes fade { to { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) {
-    .name .ch, .role, .links, main, footer { opacity: 1 !important; transform: none !important; animation: none !important; }
+    .name .ch, .links, main, footer { opacity: 1 !important; transform: none !important; animation: none !important; }
     header::after { transform: none !important; animation: none !important; }
   }
 
@@ -106,7 +104,6 @@
 <div class="wrap">
   <header>
     <h1 class="name">Xinghao<br>Lu</h1>
-    <p class="role">M.S. student at Keio University and visiting student at Encode Lab, Westlake University</p>
     <nav class="links" aria-label="Contact">
       <a href="mailto:xinghao.lu@keio.jp">Email</a>
       <a href="cv.pdf">CV</a>
@@ -118,8 +115,8 @@
 
   <section aria-labelledby="about">
     <h2 id="about">About</h2>
-    <p class="lead">I study how AI agents acquire skills from their own experience, carry them into unfamiliar worlds, and how to measure that ability.</p>
-    <p>I am a first-year M.S. student at <a href="https://keio-csg.github.io/ja/">CSG</a>, <a href="https://www.keio.ac.jp/en/">Keio University</a>, advised by <a href="https://www.elec.keio.ac.jp/people/yoshioka_k/">Prof. Kentaro Yoshioka</a>, and a visiting student at <a href="https://westlake-encode-lab.github.io/index.html">Encode Lab</a>, Westlake University, working with <a href="https://huanwang.tech">Prof. Huan Wang</a>. I work on AI evaluation, efficient AI, and LiDAR-based computer vision. I received my B.S. from University College Dublin in 2025.</p>
+    <p>I am a first-year M.S. student at <a href="https://keio-csg.github.io/ja/">CSG</a>, <a href="https://www.keio.ac.jp/en/">Keio University</a>, advised by <a href="https://www.elec.keio.ac.jp/people/yoshioka_k/">Prof. Kentaro Yoshioka</a>, and a visiting student at <a href="https://westlake-encode-lab.github.io/index.html">Encode Lab</a>, Westlake University, working with <a href="https://huanwang.tech">Prof. Huan Wang</a>. I received my B.S. from <a href="https://www.ucd.ie">University College Dublin</a> in 2025.</p>
+    <p>My research centers on AI evaluation: how AI agents acquire skills from their own experience, carry them into unfamiliar worlds, and how to measure that ability. I also work on efficient AI and LiDAR-based computer vision.</p>
   </section>
 
   <section aria-labelledby="pubs">
